@@ -546,6 +546,8 @@
   "name": "الاسم",
   "document_training_concurrency": "تزامن فهرسة المستندات",
   "document_chunk_training_concurrency": "تزامن فهرسة المقاطع لكل مستند",
+  "index_enhance_reasoning": "تفعيل التفكير لنموذج تعزيز الفهرسة",
+  "index_enhance_reasoning_tooltip": "عند التفعيل، تتبع معالجة نصوص قاعدة المعرفة إعداد التفكير الخاص بالنموذج. عند التعطيل، يُستخدم أدنى مستوى تفكير يدعمه النموذج لتقليل زمن الاستجابة واستهلاك الرموز.",
   "total_vectors": "إجمالي المتجهات",
   "vector_index_parameters": "معاملات فهرس المتجهات",
   "enable": "تفعيل",

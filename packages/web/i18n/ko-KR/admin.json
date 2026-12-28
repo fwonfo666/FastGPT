@@ -546,6 +546,8 @@
   "name": "이름",
   "document_training_concurrency": "문서 학습 동시성",
   "document_chunk_training_concurrency": "문서당 학습 동시성",
+  "index_enhance_reasoning": "색인 강화 LLM 사고 사용",
+  "index_enhance_reasoning_tooltip": "활성화하면 지식베이스 텍스트 학습(자동 색인 강화, 문서 목차 생성)이 모델 자체의 사고 설정을 따릅니다. 비활성화하면 지연 시간과 토큰 사용을 줄이기 위해 모델이 지원하는 가장 낮은 사고 수준을 사용합니다.",
   "total_vectors": "벡터 총 수",
   "vector_index_parameters": "벡터 인덱스 매개변수",
   "enable": "활성화",

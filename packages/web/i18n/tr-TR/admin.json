@@ -547,6 +547,8 @@
   "name": "Ad",
   "document_training_concurrency": "Belge eğitimi eşzamanlılığı",
   "document_chunk_training_concurrency": "Belge başına parça eğitimi eşzamanlılığı",
+  "index_enhance_reasoning": "Dizin güçlendirme LLM düşünme modu",
+  "index_enhance_reasoning_tooltip": "Etkinleştirildiğinde, metin eğitimi (otomatik dizin güçlendirme ve belge başlıkları) modelin kendi düşünme yapılandırmasını izler. Devre dışı bırakıldığında gecikme ve token kullanımını azaltmak için modelin desteklediği en düşük düşünme düzeyi kullanılır.",
   "vectorization_concurrency": "Vektörleştirme işleme eşzamanlılığı",
   "total_vectors": "Toplam vektör sayısı",
   "vector_index_parameters": "Vektör dizini parametreleri",

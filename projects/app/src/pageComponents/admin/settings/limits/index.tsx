@@ -16,6 +16,7 @@ import AdminSettingPage from '@/pageComponents/admin/settings/AdminSettingPage';
 import AdminSettingSection from '@/pageComponents/admin/settings/AdminSettingSection';
 import AdminFormItem from '@/pageComponents/admin/settings/AdminFormItem';
 import AdminNumberInput from '@/pageComponents/admin/settings/AdminNumberInput';
+import AdminSwitchRow from '@/pageComponents/admin/settings/AdminSwitchRow';
 import type { SettingTOCItem } from '@/pageComponents/admin/settings/AdminSettingTOC';
 import type { SystemInstanceConfigDomainMap } from '@fastgpt/global/common/system/config/schema';
 import {
@@ -136,6 +137,11 @@ const LimitsSettingComponent = () => {
     reset({
       ...resource.effectiveConfig,
       ...performance.effectiveConfig,
+      dataset: {
+        ...(performance.effectiveConfig?.dataset ?? {}),
+        indexEnhanceReasoning:
+          performance.effectiveConfig?.dataset?.indexEnhanceReasoning ?? true
+      },
       openApiKeyMaxCount: auth.effectiveConfig?.openApiKeyMaxCount ?? 100,
       fileUrlExpiredDays: storage.effectiveConfig?.fileUrlExpiredDays ?? 90,
       hnswEfSearch: vector.effectiveConfig?.hnswEfSearch ?? 200,
@@ -212,7 +218,8 @@ const LimitsSettingComponent = () => {
               parse: formData.parse,
               dataset: {
                 documentMaxProcess: formData.dataset.documentMaxProcess,
-                documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess
+                documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess,
+                indexEnhanceReasoning: formData.dataset?.indexEnhanceReasoning ?? true
               },
               chat: formData.chat,
               tracking: formData.tracking,
@@ -1018,6 +1025,20 @@ const LimitsSettingComponent = () => {
             />
           </AdminFormItem>
         </SimpleGrid>
+
+        <Controller
+          name="dataset.indexEnhanceReasoning"
+          control={control}
+          render={({ field }) => (
+            <AdminSwitchRow
+              name={field.name}
+              label={t('admin:index_enhance_reasoning')}
+              tooltip={t('admin:index_enhance_reasoning_tooltip')}
+              isChecked={field.value ?? true}
+              onChange={field.onChange}
+            />
+          )}
+        />
       </AdminSettingSection>
 
       {/* 8. 向量索引参数 */}

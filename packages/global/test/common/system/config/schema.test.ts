@@ -227,6 +227,16 @@ describe('Domain default config and overrides validation', () => {
     }
   });
 
+  it('defaults dataset.indexEnhanceReasoning to true and accepts override', () => {
+    expect(getDomainDefaultConfig('performance').dataset.indexEnhanceReasoning).toBe(true);
+    expect(
+      parseDomainOverrides({
+        domain: 'performance',
+        overrides: { dataset: { indexEnhanceReasoning: false } }
+      }).dataset?.indexEnhanceReasoning
+    ).toBe(false);
+  });
+
   it('resolves document and per-document chunk concurrency independently', () => {
     expect(getDomainDefaultConfig('performance').dataset).toMatchObject({
       documentMaxProcess: 10,

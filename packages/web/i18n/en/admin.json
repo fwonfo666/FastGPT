@@ -546,6 +546,8 @@
   "name": "Name",
   "document_training_concurrency": "Document Training Concurrency",
   "document_chunk_training_concurrency": "Per-Document Training Concurrency",
+  "index_enhance_reasoning": "Enable reasoning for index enhancement LLM",
+  "index_enhance_reasoning_tooltip": "When enabled, text training (auto index enhancement and paragraph titles) follows the model's own reasoning configuration. When disabled, the lowest reasoning effort supported by the model is used to reduce latency and token usage.",
   "total_vectors": "Total Vectors",
   "vector_index_parameters": "Vector Index Parameters",
   "enable": "Enable",

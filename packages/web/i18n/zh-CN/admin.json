@@ -546,6 +546,8 @@
   "name": "名称",
   "document_training_concurrency": "文档训练并发数",
   "document_chunk_training_concurrency": "单篇文档训练并发数",
+  "index_enhance_reasoning": "索引增强 LLM 开启思考",
+  "index_enhance_reasoning_tooltip": "开启后，知识库文本训练（自动索引增强、文档目录生成）沿用模型自身的思考配置；关闭后使用模型支持的最低思考档，以降低耗时与 token 消耗。",
   "total_vectors": "向量总数",
   "vector_index_parameters": "向量索引参数",
   "enable": "启用",

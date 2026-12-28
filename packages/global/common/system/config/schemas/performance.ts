@@ -30,6 +30,11 @@ const DatasetTrainingConcurrencySchema = z
 const DatasetPerformanceConfigSchema = z.object({
   documentMaxProcess: DatasetTrainingConcurrencySchema.default(10),
   documentChunkMaxProcess: DatasetTrainingConcurrencySchema.default(2),
+  // 索引增强 LLM 思考开关：默认开启（沿用模型自身思考配置）；关闭后文本训练使用模型支持的最低思考档
+  indexEnhanceReasoning: z.boolean().default(true).meta({
+    description:
+      '索引增强 LLM 是否开启思考：默认开启，沿用模型自身思考配置；关闭后自动索引增强与文档目录生成使用模型支持的最低思考档'
+  }),
   // 保留已弃用字段标记，供历史配置读取与管理 DTO 映射。
   parseMaxProcess: positiveInteger(10).meta({
     deprecated: true,
