@@ -548,7 +548,7 @@
   "document_training_concurrency": "Belge eğitimi eşzamanlılığı",
   "document_chunk_training_concurrency": "Belge başına parça eğitimi eşzamanlılığı",
   "index_enhance_reasoning": "Dizin güçlendirme LLM düşünme modu",
-  "index_enhance_reasoning_tooltip": "Etkinleştirildiğinde, metin eğitimi (otomatik dizin güçlendirme ve belge başlıkları) modelin kendi düşünme yapılandırmasını izler. Devre dışı bırakıldığında gecikme ve token kullanımını azaltmak için modelin desteklediği en düşük düşünme düzeyi kullanılır.",
+  "index_enhance_reasoning_tooltip": "Etkinleştirildiğinde, otomatik dizin güçlendirme ve belge başlıkları modelin kendi düşünme yapılandırmasını izler. Devre dışı bırakıldığında gecikme ve token kullanımını azaltmak için modelin desteklediği en düşük düşünme düzeyi kullanılır.",
   "vectorization_concurrency": "Vektörleştirme işleme eşzamanlılığı",
   "total_vectors": "Toplam vektör sayısı",
   "vector_index_parameters": "Vektör dizini parametreleri",
@@ -1654,5 +1654,7 @@
   "external_dataset_confirm_disable": "Devre dışı bırakıldığında bu eklenti harici bilgi tabanları oluşturmak veya aramak için kullanılamaz. Devam edilsin mi?",
   "external_dataset_disable_success": "Harici bilgi tabanı eklentisi devre dışı bırakıldı",
   "external_dataset_restore_success": "Harici bilgi tabanı eklentisi geri yüklendi",
-  "external_dataset_no_plugins": "Yüklü harici bilgi tabanı eklentisi yok"
+  "external_dataset_no_plugins": "Yüklü harici bilgi tabanı eklentisi yok",
+  "image_reasoning_effort": "Görsel anlama akıl yürütme düzeyi",
+  "image_reasoning_effort_tooltip": "Görsel ayrıştırma ve görsel dizinleme için model çağrılırken kullanılan akıl yürütme düzeyi. Varsayılan medium; model bu düzeyi desteklemiyorsa istek katmanı yok sayar."
 }

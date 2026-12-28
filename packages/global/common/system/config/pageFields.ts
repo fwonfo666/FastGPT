@@ -170,6 +170,7 @@ export const adminConfigPageFieldsMap: Record<string, readonly string[]> = {
     'performance.dataset.documentMaxProcess',
     'performance.dataset.documentChunkMaxProcess',
     'performance.dataset.indexEnhanceReasoning',
+    'performance.dataset.imageReasoningEffort',
     'performance.chat.maxQpm',
     'performance.tracking.retentionHours',
     'performance.task.evalConcurrency',

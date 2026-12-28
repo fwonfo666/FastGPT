@@ -547,7 +547,7 @@
   "document_training_concurrency": "문서 학습 동시성",
   "document_chunk_training_concurrency": "문서당 학습 동시성",
   "index_enhance_reasoning": "색인 강화 LLM 사고 사용",
-  "index_enhance_reasoning_tooltip": "활성화하면 지식베이스 텍스트 학습(자동 색인 강화, 문서 목차 생성)이 모델 자체의 사고 설정을 따릅니다. 비활성화하면 지연 시간과 토큰 사용을 줄이기 위해 모델이 지원하는 가장 낮은 사고 수준을 사용합니다.",
+  "index_enhance_reasoning_tooltip": "활성화하면 자동 색인 강화와 문서 목차 생성이 모델 자체의 사고 설정을 따릅니다. 비활성화하면 지연 시간과 토큰 사용을 줄이기 위해 모델이 지원하는 가장 낮은 사고 수준을 사용합니다.",
   "total_vectors": "벡터 총 수",
   "vector_index_parameters": "벡터 인덱스 매개변수",
   "enable": "활성화",
@@ -1649,5 +1649,7 @@
   "external_dataset_confirm_disable": "비활성화하면 이 플러그인으로 외부 지식베이스를 생성하거나 검색할 수 없습니다. 계속하시겠습니까?",
   "external_dataset_disable_success": "외부 지식베이스 플러그인이 비활성화되었습니다",
   "external_dataset_restore_success": "외부 지식베이스 플러그인이 복원되었습니다",
-  "external_dataset_no_plugins": "설치된 외부 지식베이스 플러그인이 없습니다"
+  "external_dataset_no_plugins": "설치된 외부 지식베이스 플러그인이 없습니다",
+  "image_reasoning_effort": "이미지 이해 사고 수준",
+  "image_reasoning_effort_tooltip": "이미지 분석과 이미지 색인 시 모델을 호출할 때 사용하는 사고 수준입니다. 기본값은 medium이며, 모델이 해당 수준을 지원하지 않으면 요청 계층에서 무시합니다."
 }

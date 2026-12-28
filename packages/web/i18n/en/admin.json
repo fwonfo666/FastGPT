@@ -547,7 +547,7 @@
   "document_training_concurrency": "Document Training Concurrency",
   "document_chunk_training_concurrency": "Per-Document Training Concurrency",
   "index_enhance_reasoning": "Enable reasoning for index enhancement LLM",
-  "index_enhance_reasoning_tooltip": "When enabled, text training (auto index enhancement and paragraph titles) follows the model's own reasoning configuration. When disabled, the lowest reasoning effort supported by the model is used to reduce latency and token usage.",
+  "index_enhance_reasoning_tooltip": "When enabled, auto index enhancement and paragraph titles follow the model's own reasoning configuration. When disabled, the lowest reasoning effort supported by the model is used to reduce latency and token usage.",
   "total_vectors": "Total Vectors",
   "vector_index_parameters": "Vector Index Parameters",
   "enable": "Enable",
@@ -1649,5 +1649,7 @@
   "external_dataset_confirm_disable": "Once disabled, this plugin cannot be used to create or search external datasets. Continue?",
   "external_dataset_disable_success": "External dataset plugin disabled",
   "external_dataset_restore_success": "External dataset plugin restored",
-  "external_dataset_no_plugins": "No external dataset plugins installed"
+  "external_dataset_no_plugins": "No external dataset plugins installed",
+  "image_reasoning_effort": "Image understanding reasoning effort",
+  "image_reasoning_effort_tooltip": "Reasoning effort used when calling the model for image parsing and image indexing. Defaults to medium; the request layer ignores the level if the model does not support it."
 }

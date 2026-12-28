@@ -1,4 +1,5 @@
 import z from 'zod';
+import { ReasoningEffortLevelSchema } from '../../../../core/ai/model/schema';
 import { nonNegativeInteger, positiveInteger } from './primitives';
 
 const WorkflowPerformanceConfigSchema = z.strictObject({
@@ -30,10 +31,15 @@ const DatasetTrainingConcurrencySchema = z
 const DatasetPerformanceConfigSchema = z.object({
   documentMaxProcess: DatasetTrainingConcurrencySchema.default(10),
   documentChunkMaxProcess: DatasetTrainingConcurrencySchema.default(2),
-  // 索引增强 LLM 思考开关：默认开启（沿用模型自身思考配置）；关闭后文本训练使用模型支持的最低思考档
+  // 文本思考开关：仅管自动索引增强、文档目录生成；默认开启（沿用模型自身思考配置），关闭后使用模型支持的最低思考档
   indexEnhanceReasoning: z.boolean().default(true).meta({
     description:
-      '索引增强 LLM 是否开启思考：默认开启，沿用模型自身思考配置；关闭后自动索引增强与文档目录生成使用模型支持的最低思考档'
+      '自动索引增强与文档目录生成调用 LLM 时是否开启思考：默认开启，沿用模型自身思考配置；关闭后使用模型支持的最低思考档'
+  }),
+  // 图片思考档位：仅管图片解析、图片索引；请求层按模型支持列表裁剪
+  imageReasoningEffort: ReasoningEffortLevelSchema.default('medium').meta({
+    description:
+      '图片解析与图片索引调用 LLM 的思考档位（reasoning_effort），默认 medium；模型不支持该档位时由请求层裁剪'
   }),
   // 保留已弃用字段标记，供历史配置读取与管理 DTO 映射。
   parseMaxProcess: positiveInteger(10).meta({

@@ -237,6 +237,22 @@ describe('Domain default config and overrides validation', () => {
     ).toBe(false);
   });
 
+  it('defaults dataset.imageReasoningEffort to medium and validates allowed levels', () => {
+    expect(getDomainDefaultConfig('performance').dataset.imageReasoningEffort).toBe('medium');
+    expect(
+      parseDomainOverrides({
+        domain: 'performance',
+        overrides: { dataset: { imageReasoningEffort: 'none' } }
+      }).dataset?.imageReasoningEffort
+    ).toBe('none');
+    expect(() =>
+      parseDomainOverrides({
+        domain: 'performance',
+        overrides: { dataset: { imageReasoningEffort: 'ultra' } }
+      })
+    ).toThrow(ZodError);
+  });
+
   it('resolves document and per-document chunk concurrency independently', () => {
     expect(getDomainDefaultConfig('performance').dataset).toMatchObject({
       documentMaxProcess: 10,

@@ -547,7 +547,7 @@
   "document_training_concurrency": "文档训练并发数",
   "document_chunk_training_concurrency": "单篇文档训练并发数",
   "index_enhance_reasoning": "索引增强 LLM 开启思考",
-  "index_enhance_reasoning_tooltip": "开启后，知识库文本训练（自动索引增强、文档目录生成）沿用模型自身的思考配置；关闭后使用模型支持的最低思考档，以降低耗时与 token 消耗。",
+  "index_enhance_reasoning_tooltip": "开启后，自动索引增强与文档目录生成沿用模型自身的思考配置；关闭后使用模型支持的最低思考档，以降低耗时与 token 消耗。",
   "total_vectors": "向量总数",
   "vector_index_parameters": "向量索引参数",
   "enable": "启用",
@@ -1649,5 +1649,7 @@
   "external_dataset_confirm_disable": "停用后将无法创建或检索基于该插件的外部知识库，确认停用吗？",
   "external_dataset_disable_success": "已停用外部知识库插件",
   "external_dataset_restore_success": "已恢复外部知识库插件",
-  "external_dataset_no_plugins": "暂无外部知识库插件"
+  "external_dataset_no_plugins": "暂无外部知识库插件",
+  "image_reasoning_effort": "图片理解思考档位",
+  "image_reasoning_effort_tooltip": "图片解析与图片索引调用模型时使用的思考档位，默认 medium；模型不支持该档位时由请求层忽略。"
 }

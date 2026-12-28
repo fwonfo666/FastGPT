@@ -17,6 +17,7 @@ import AdminSettingSection from '@/pageComponents/admin/settings/AdminSettingSec
 import AdminFormItem from '@/pageComponents/admin/settings/AdminFormItem';
 import AdminNumberInput from '@/pageComponents/admin/settings/AdminNumberInput';
 import AdminSwitchRow from '@/pageComponents/admin/settings/AdminSwitchRow';
+import MySelect from '@fastgpt/web/components/common/MySelect';
 import type { SettingTOCItem } from '@/pageComponents/admin/settings/AdminSettingTOC';
 import type { SystemInstanceConfigDomainMap } from '@fastgpt/global/common/system/config/schema';
 import {
@@ -140,7 +141,9 @@ const LimitsSettingComponent = () => {
       dataset: {
         ...(performance.effectiveConfig?.dataset ?? {}),
         indexEnhanceReasoning:
-          performance.effectiveConfig?.dataset?.indexEnhanceReasoning ?? true
+          performance.effectiveConfig?.dataset?.indexEnhanceReasoning ?? true,
+        imageReasoningEffort:
+          performance.effectiveConfig?.dataset?.imageReasoningEffort ?? 'medium'
       },
       openApiKeyMaxCount: auth.effectiveConfig?.openApiKeyMaxCount ?? 100,
       fileUrlExpiredDays: storage.effectiveConfig?.fileUrlExpiredDays ?? 90,
@@ -219,7 +222,8 @@ const LimitsSettingComponent = () => {
               dataset: {
                 documentMaxProcess: formData.dataset.documentMaxProcess,
                 documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess,
-                indexEnhanceReasoning: formData.dataset?.indexEnhanceReasoning ?? true
+                indexEnhanceReasoning: formData.dataset?.indexEnhanceReasoning ?? true,
+                imageReasoningEffort: formData.dataset?.imageReasoningEffort ?? 'medium'
               },
               chat: formData.chat,
               tracking: formData.tracking,
@@ -1039,6 +1043,31 @@ const LimitsSettingComponent = () => {
             />
           )}
         />
+
+        <AdminFormItem
+          label={t('admin:image_reasoning_effort')}
+          tooltip={t('admin:image_reasoning_effort_tooltip')}
+          isRequired
+        >
+          <Controller
+            name="dataset.imageReasoningEffort"
+            control={control}
+            render={({ field }) => (
+              <MySelect
+                isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
+                width={'400px'}
+                list={(['none', 'minimal', 'low', 'medium', 'high', 'xhigh'] as const).map(
+                  (level) => ({
+                    label: t(`common:reasoning_effort.${level}`),
+                    value: level
+                  })
+                )}
+                value={field.value ?? 'medium'}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </AdminFormItem>
       </AdminSettingSection>
 
       {/* 8. 向量索引参数 */}
