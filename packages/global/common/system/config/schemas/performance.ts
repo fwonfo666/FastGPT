@@ -1,5 +1,6 @@
 import z from 'zod';
-import { ReasoningEffortLevelSchema } from '../../../../core/ai/model/schema';
+import { REASONING_EFFORT_LEVELS } from '../../../../core/ai/constants';
+import { strictEnum } from '../../../zod/enum';
 import { nonNegativeInteger, positiveInteger } from './primitives';
 
 const WorkflowPerformanceConfigSchema = z.strictObject({
@@ -22,6 +23,14 @@ const ParsePerformanceConfigSchema = z.strictObject({
 
 export const DATASET_TRAINING_CONCURRENCY_MAX = 100;
 
+export const DATASET_IMAGE_REASONING_EFFORT_LIST = [
+  'default',
+  ...REASONING_EFFORT_LEVELS
+] as const;
+const DatasetImageReasoningEffortSchema = strictEnum(DATASET_IMAGE_REASONING_EFFORT_LIST, {
+  reason: '图片解析与图片索引思考档位配置，拒绝写入未知档位'
+});
+
 const DatasetTrainingConcurrencySchema = z
   .number()
   .int()
@@ -31,15 +40,15 @@ const DatasetTrainingConcurrencySchema = z
 const DatasetPerformanceConfigSchema = z.object({
   documentMaxProcess: DatasetTrainingConcurrencySchema.default(10),
   documentChunkMaxProcess: DatasetTrainingConcurrencySchema.default(2),
-  // 文本思考开关：仅管自动索引增强、文档目录生成；默认开启（沿用模型自身思考配置），关闭后使用模型支持的最低思考档
-  indexEnhanceReasoning: z.boolean().default(true).meta({
+  // 是否使用最低思考档：开启后忽略模型自身思考配置，直接传最低思考档；关闭（默认）不传 reasoning_effort
+  indexEnhanceLowestReasoning: z.boolean().default(false).meta({
     description:
-      '自动索引增强与文档目录生成调用 LLM 时是否开启思考：默认开启，沿用模型自身思考配置；关闭后使用模型支持的最低思考档'
+      '自动索引增强与文档目录生成是否使用模型支持的最低思考档：开启后忽略模型自身思考配置，直接传最低思考档（支持 none 时不思考）；关闭（默认）不传 reasoning_effort，是否思考由模型自身配置决定'
   }),
-  // 图片思考档位：仅管图片解析、图片索引；请求层按模型支持列表裁剪
-  imageReasoningEffort: ReasoningEffortLevelSchema.default('medium').meta({
+  // 图片思考档位：仅管图片解析、图片索引；default 不传，其余档位由请求层按模型支持列表裁剪
+  imageReasoningEffort: DatasetImageReasoningEffortSchema.default('default').meta({
     description:
-      '图片解析与图片索引调用 LLM 的思考档位（reasoning_effort），默认 medium；模型不支持该档位时由请求层裁剪'
+      '图片解析与图片索引的思考档位：default 不传 reasoning_effort（是否思考由模型自身配置决定）；其余档位作为 reasoning_effort 传递，模型不支持时由请求层裁剪'
   }),
   // 保留已弃用字段标记，供历史配置读取与管理 DTO 映射。
   parseMaxProcess: positiveInteger(10).meta({

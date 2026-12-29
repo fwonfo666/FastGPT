@@ -370,7 +370,7 @@ export const systemInstanceConfigRegistry: readonly SystemInstanceConfigRegistry
       'parse.maxHtmlTransformChars',
       'dataset.documentMaxProcess',
       'dataset.documentChunkMaxProcess',
-      'dataset.indexEnhanceReasoning',
+      'dataset.indexEnhanceLowestReasoning',
       'dataset.imageReasoningEffort',
       'chat.maxQpm',
       'tracking.retentionHours'

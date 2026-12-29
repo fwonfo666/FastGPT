@@ -33,6 +33,7 @@ import {
   LLM_TRACE_RETENTION_MAX_HOURS,
   LLM_TRACE_RETENTION_MIN_HOURS
 } from '@fastgpt/global/common/system/config/schemas/performance';
+import { REASONING_EFFORT_LEVELS } from '@fastgpt/global/core/ai/constants';
 
 type LimitsConfigForm = SystemInstanceConfigDomainMap['resource'] &
   SystemInstanceConfigDomainMap['performance'] & {
@@ -140,10 +141,10 @@ const LimitsSettingComponent = () => {
       ...performance.effectiveConfig,
       dataset: {
         ...(performance.effectiveConfig?.dataset ?? {}),
-        indexEnhanceReasoning:
-          performance.effectiveConfig?.dataset?.indexEnhanceReasoning ?? true,
+        indexEnhanceLowestReasoning:
+          performance.effectiveConfig?.dataset?.indexEnhanceLowestReasoning ?? false,
         imageReasoningEffort:
-          performance.effectiveConfig?.dataset?.imageReasoningEffort ?? 'medium'
+          performance.effectiveConfig?.dataset?.imageReasoningEffort ?? 'default'
       },
       openApiKeyMaxCount: auth.effectiveConfig?.openApiKeyMaxCount ?? 100,
       fileUrlExpiredDays: storage.effectiveConfig?.fileUrlExpiredDays ?? 90,
@@ -222,8 +223,9 @@ const LimitsSettingComponent = () => {
               dataset: {
                 documentMaxProcess: formData.dataset.documentMaxProcess,
                 documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess,
-                indexEnhanceReasoning: formData.dataset?.indexEnhanceReasoning ?? true,
-                imageReasoningEffort: formData.dataset?.imageReasoningEffort ?? 'medium'
+                indexEnhanceLowestReasoning:
+                  formData.dataset?.indexEnhanceLowestReasoning ?? false,
+                imageReasoningEffort: formData.dataset?.imageReasoningEffort ?? 'default'
               },
               chat: formData.chat,
               tracking: formData.tracking,
@@ -1031,14 +1033,14 @@ const LimitsSettingComponent = () => {
         </SimpleGrid>
 
         <Controller
-          name="dataset.indexEnhanceReasoning"
+          name="dataset.indexEnhanceLowestReasoning"
           control={control}
           render={({ field }) => (
             <AdminSwitchRow
               name={field.name}
-              label={t('admin:index_enhance_reasoning')}
-              tooltip={t('admin:index_enhance_reasoning_tooltip')}
-              isChecked={field.value ?? true}
+              label={t('admin:index_enhance_lowest_reasoning')}
+              tooltip={t('admin:index_enhance_lowest_reasoning_tooltip')}
+              isChecked={field.value ?? false}
               onChange={field.onChange}
             />
           )}
@@ -1056,13 +1058,14 @@ const LimitsSettingComponent = () => {
               <MySelect
                 isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
                 width={'400px'}
-                list={(['none', 'minimal', 'low', 'medium', 'high', 'xhigh'] as const).map(
-                  (level) => ({
+                list={[
+                  { label: t('admin:image_reasoning_effort_default'), value: 'default' },
+                  ...REASONING_EFFORT_LEVELS.map((level) => ({
                     label: t(`common:reasoning_effort.${level}`),
                     value: level
-                  })
-                )}
-                value={field.value ?? 'medium'}
+                  }))
+                ]}
+                value={field.value ?? 'default'}
                 onChange={field.onChange}
               />
             )}
