@@ -105,24 +105,41 @@ describe('Field permissions by edition', () => {
     }
   });
 
-  it('restricts feature page fields to Pro but keeps core feature settings editable', () => {
+  it('keeps dataset training config editable in community while other feature fields stay Pro-only', () => {
     const fields = adminConfigPageFieldsMap['/admin/settings/feature'];
     expect(fields.length).toBeGreaterThan(0);
+    const communityFeatureFields = new Set([
+      'feature.dataset.indexEnhanceLowestReasoning',
+      'feature.dataset.imageReasoningEffort'
+    ]);
     for (const field of fields) {
-      expect(isConfigFieldAllowed(field, 'community'), field).toBe(false);
       expect(isConfigFieldAllowed(field, 'pro'), field).toBe(true);
+      expect(isConfigFieldAllowed(field, 'community'), field).toBe(communityFeatureFields.has(field));
     }
-    expect(getDomainAllowedKeys('feature', 'community')).toEqual(new Set(['multipleDataToBase64']));
+    expect(getDomainAllowedKeys('feature', 'community')).toEqual(
+      new Set([
+        'multipleDataToBase64',
+        'dataset.indexEnhanceLowestReasoning',
+        'dataset.imageReasoningEffort'
+      ])
+    );
     expect(isConfigFieldAllowed('feature.agentEngine', 'community')).toBe(false);
     expect(isConfigFieldAllowed('feature.agentEngine', 'pro')).toBe(false);
     expect(adminConfigPageFieldsMap['/admin/settings/core']).not.toContain('feature.agentEngine');
     expect(
       filterDomainDataByEdition({
         domain: 'feature',
-        data: { agentEngine: 'piAgent', multipleDataToBase64: true },
+        data: {
+          agentEngine: 'piAgent',
+          multipleDataToBase64: true,
+          dataset: { indexEnhanceLowestReasoning: true, imageReasoningEffort: 'low' }
+        },
         edition: 'pro'
       })
-    ).toEqual({ multipleDataToBase64: true });
+    ).toEqual({
+      multipleDataToBase64: true,
+      dataset: { indexEnhanceLowestReasoning: true, imageReasoningEffort: 'low' }
+    });
   });
 
   it('restricts pro-only fields from the community edition', () => {

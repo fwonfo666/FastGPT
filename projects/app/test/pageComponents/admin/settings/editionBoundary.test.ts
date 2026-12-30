@@ -521,6 +521,42 @@ describe('configuration form edition boundary', () => {
     });
   });
 
+  it('社区版功能页仅展示可配的知识库训练档位，隐藏 Pro 开关与空分节/TOC', async () => {
+    const html = renderToStaticMarkup(React.createElement(FeatureSettings));
+
+    // 只有系统功能分节存在，其余全 Pro-only 分节被隐藏
+    expect(html).toContain('id="systemFunction"');
+    expect(html).not.toContain('id="chatAndDisplay"');
+    expect(html).not.toContain('id="thirdPartyDatasets"');
+    expect(html).not.toContain('id="thirdPartyPublishChannels"');
+
+    // TOC 仅保留系统功能项（空分节 TOC 一并去除）
+    const tocAttr = html.match(/data-toc="([^"]*)"/)?.[1] ?? '';
+    const toc = JSON.parse(tocAttr.replace(/&quot;/g, '"')) as Array<{ id: string }>;
+    expect(toc.map((item) => item.id)).toEqual(['systemFunction']);
+
+    // 仅 dataset 两项可见，Pro-only 开关不渲染
+    expect(mocks.switchRows.has('admin:index_enhance_lowest_reasoning')).toBe(true);
+    expect(mocks.formLabels).toContain('admin:image_reasoning_effort');
+    expect(mocks.switchRows.has('admin:enable_team_model')).toBe(false);
+    expect(mocks.switchRows.has('admin:allow_team_plugin_uploads')).toBe(false);
+    expect(mocks.switchRows.has('admin:enable_feishu_data_source')).toBe(false);
+    expect(mocks.switchRows.has('admin:publish_channel_feishu')).toBe(false);
+
+    // 保存为 feature 单域 payload，仅含可见 dataset 两项
+    mocks.switchRows.get('admin:index_enhance_lowest_reasoning')!.onChange(true);
+    await mocks.pageSave!();
+    expect(mocks.update).not.toHaveBeenCalled();
+    expect(mocks.patch).toHaveBeenCalledTimes(1);
+    const payload = mocks.patch.mock.calls[0][0];
+    expect(payload.dataset).toEqual({
+      indexEnhanceLowestReasoning: true,
+      imageReasoningEffort: 'default'
+    });
+    expect(payload).not.toHaveProperty('enableTeamModel');
+    expect(payload).not.toHaveProperty('showDatasetFeishu');
+  });
+
   it('hides community SMTP/SMS sections and excludes their default form values from the save', async () => {
     const html = renderToStaticMarkup(React.createElement(CoreSettings));
     expect(html).not.toContain('id="email"');
