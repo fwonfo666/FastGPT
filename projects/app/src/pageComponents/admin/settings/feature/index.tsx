@@ -202,50 +202,55 @@ const FeatureSettingComponent = () => {
                 )}
               />
             )}
-            {/* 知识库训练思考档位：所有版本可配，社区版亦需展示 */}
-            {showDatasetReasoning && (
-              <Controller
-                name="dataset.indexEnhanceLowestReasoning"
-                control={control}
-                render={({ field }) => (
-                  <AdminSwitchRow
-                    name={field.name}
-                    label={t('admin:index_enhance_lowest_reasoning')}
-                    tooltip={t('admin:index_enhance_lowest_reasoning_tooltip')}
-                    isChecked={field.value ?? false}
-                    onChange={field.onChange}
-                  />
-                )}
-              />
-            )}
           </SimpleGrid>
-          {showImageReasoningEffort && (
-            <AdminFormItem
-              label={t('admin:image_reasoning_effort')}
-              tooltip={t('admin:image_reasoning_effort_tooltip')}
-              isRequired
-              mb={0}
-            >
-              <Controller
-                name="dataset.imageReasoningEffort"
-                control={control}
-                render={({ field }) => (
-                  <MySelect
-                    isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
-                    width={'400px'}
-                    list={[
-                      { label: t('admin:image_reasoning_effort_default'), value: 'default' },
-                      ...REASONING_EFFORT_LEVELS.map((level) => ({
-                        label: t(`common:reasoning_effort.${level}`),
-                        value: level
-                      }))
-                    ]}
-                    value={field.value ?? 'default'}
-                    onChange={field.onChange}
+          {/* 知识库训练思考档位：两项同一行平铺，与上面的配置开关按两列对齐。 */}
+          {(showDatasetReasoning || showImageReasoningEffort) && (
+            <SimpleGrid columns={[1, 2]} spacingX={16} spacingY={4} mt={4}>
+              {showDatasetReasoning && (
+                <Controller
+                  name="dataset.indexEnhanceLowestReasoning"
+                  control={control}
+                  render={({ field }) => (
+                    <AdminSwitchRow
+                      name={field.name}
+                      label={t('admin:index_enhance_lowest_reasoning')}
+                      tooltip={t('admin:index_enhance_lowest_reasoning_tooltip')}
+                      isChecked={field.value ?? false}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              )}
+              {showImageReasoningEffort && (
+                <AdminFormItem
+                  label={t('admin:image_reasoning_effort')}
+                  tooltip={t('admin:image_reasoning_effort_tooltip')}
+                  isRequired
+                  mt={0}
+                  mb={0}
+                >
+                  <Controller
+                    name="dataset.imageReasoningEffort"
+                    control={control}
+                    render={({ field }) => (
+                      <MySelect
+                        isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
+                        width={'200px'}
+                        list={[
+                          { label: t('admin:image_reasoning_effort_default'), value: 'default' },
+                          ...REASONING_EFFORT_LEVELS.map((level) => ({
+                            label: t(`common:reasoning_effort.${level}`),
+                            value: level
+                          }))
+                        ]}
+                        value={field.value ?? 'default'}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
-                )}
-              />
-            </AdminFormItem>
+                </AdminFormItem>
+              )}
+            </SimpleGrid>
           )}
         </AdminSettingSection>
       )}
