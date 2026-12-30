@@ -227,33 +227,33 @@ describe('Domain default config and overrides validation', () => {
     }
   });
 
-  it('defaults dataset.indexEnhanceLowestReasoning to false and accepts override', () => {
-    expect(getDomainDefaultConfig('performance').dataset.indexEnhanceLowestReasoning).toBe(false);
+  it('defaults feature.dataset.indexEnhanceLowestReasoning to false and accepts override', () => {
+    expect(getDomainDefaultConfig('feature').dataset.indexEnhanceLowestReasoning).toBe(false);
     expect(
       parseDomainOverrides({
-        domain: 'performance',
+        domain: 'feature',
         overrides: { dataset: { indexEnhanceLowestReasoning: true } }
       }).dataset?.indexEnhanceLowestReasoning
     ).toBe(true);
   });
 
-  it('defaults dataset.imageReasoningEffort to default and validates allowed levels', () => {
-    expect(getDomainDefaultConfig('performance').dataset.imageReasoningEffort).toBe('default');
+  it('defaults feature.dataset.imageReasoningEffort to default and validates allowed levels', () => {
+    expect(getDomainDefaultConfig('feature').dataset.imageReasoningEffort).toBe('default');
     expect(
       parseDomainOverrides({
-        domain: 'performance',
+        domain: 'feature',
         overrides: { dataset: { imageReasoningEffort: 'none' } }
       }).dataset?.imageReasoningEffort
     ).toBe('none');
     expect(
       parseDomainOverrides({
-        domain: 'performance',
+        domain: 'feature',
         overrides: { dataset: { imageReasoningEffort: 'default' } }
       }).dataset?.imageReasoningEffort
     ).toBe('default');
     expect(() =>
       parseDomainOverrides({
-        domain: 'performance',
+        domain: 'feature',
         overrides: { dataset: { imageReasoningEffort: 'foo' } }
       })
     ).toThrow(ZodError);

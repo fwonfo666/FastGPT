@@ -9,8 +9,9 @@ describe('isRouteVisible', () => {
       isRouteVisible('/admin/settings/auth', { isProService: true, licenseActive: false })
     ).toBe(true);
   });
-  it('blocks the feature settings page in community edition, including direct access', () => {
-    expect(isRouteVisible('/admin/settings/feature', { isProService: false })).toBe(false);
+  it('exposes the feature settings page in both editions because dataset training config is edition=all', () => {
+    // 迁移 feature.dataset 后社区版仍有可配字段，功能开关页在两个版本均可见
+    expect(isRouteVisible('/admin/settings/feature', { isProService: false })).toBe(true);
     expect(isRouteVisible('/admin/settings/feature', { isProService: true })).toBe(true);
   });
 

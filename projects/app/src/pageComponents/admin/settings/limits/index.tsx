@@ -16,8 +16,6 @@ import AdminSettingPage from '@/pageComponents/admin/settings/AdminSettingPage';
 import AdminSettingSection from '@/pageComponents/admin/settings/AdminSettingSection';
 import AdminFormItem from '@/pageComponents/admin/settings/AdminFormItem';
 import AdminNumberInput from '@/pageComponents/admin/settings/AdminNumberInput';
-import AdminSwitchRow from '@/pageComponents/admin/settings/AdminSwitchRow';
-import MySelect from '@fastgpt/web/components/common/MySelect';
 import type { SettingTOCItem } from '@/pageComponents/admin/settings/AdminSettingTOC';
 import type { SystemInstanceConfigDomainMap } from '@fastgpt/global/common/system/config/schema';
 import {
@@ -33,7 +31,6 @@ import {
   LLM_TRACE_RETENTION_MAX_HOURS,
   LLM_TRACE_RETENTION_MIN_HOURS
 } from '@fastgpt/global/common/system/config/schemas/performance';
-import { REASONING_EFFORT_LEVELS } from '@fastgpt/global/core/ai/constants';
 
 type LimitsConfigForm = SystemInstanceConfigDomainMap['resource'] &
   SystemInstanceConfigDomainMap['performance'] & {
@@ -139,13 +136,6 @@ const LimitsSettingComponent = () => {
     reset({
       ...resource.effectiveConfig,
       ...performance.effectiveConfig,
-      dataset: {
-        ...(performance.effectiveConfig?.dataset ?? {}),
-        indexEnhanceLowestReasoning:
-          performance.effectiveConfig?.dataset?.indexEnhanceLowestReasoning ?? false,
-        imageReasoningEffort:
-          performance.effectiveConfig?.dataset?.imageReasoningEffort ?? 'default'
-      },
       openApiKeyMaxCount: auth.effectiveConfig?.openApiKeyMaxCount ?? 100,
       fileUrlExpiredDays: storage.effectiveConfig?.fileUrlExpiredDays ?? 90,
       hnswEfSearch: vector.effectiveConfig?.hnswEfSearch ?? 200,
@@ -222,10 +212,7 @@ const LimitsSettingComponent = () => {
               parse: formData.parse,
               dataset: {
                 documentMaxProcess: formData.dataset.documentMaxProcess,
-                documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess,
-                indexEnhanceLowestReasoning:
-                  formData.dataset?.indexEnhanceLowestReasoning ?? false,
-                imageReasoningEffort: formData.dataset?.imageReasoningEffort ?? 'default'
+                documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess
               },
               chat: formData.chat,
               tracking: formData.tracking,
@@ -1031,46 +1018,6 @@ const LimitsSettingComponent = () => {
             />
           </AdminFormItem>
         </SimpleGrid>
-
-        <Controller
-          name="dataset.indexEnhanceLowestReasoning"
-          control={control}
-          render={({ field }) => (
-            <AdminSwitchRow
-              name={field.name}
-              label={t('admin:index_enhance_lowest_reasoning')}
-              tooltip={t('admin:index_enhance_lowest_reasoning_tooltip')}
-              isChecked={field.value ?? false}
-              onChange={field.onChange}
-            />
-          )}
-        />
-
-        <AdminFormItem
-          label={t('admin:image_reasoning_effort')}
-          tooltip={t('admin:image_reasoning_effort_tooltip')}
-          isRequired
-        >
-          <Controller
-            name="dataset.imageReasoningEffort"
-            control={control}
-            render={({ field }) => (
-              <MySelect
-                isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
-                width={'400px'}
-                list={[
-                  { label: t('admin:image_reasoning_effort_default'), value: 'default' },
-                  ...REASONING_EFFORT_LEVELS.map((level) => ({
-                    label: t(`common:reasoning_effort.${level}`),
-                    value: level
-                  }))
-                ]}
-                value={field.value ?? 'default'}
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </AdminFormItem>
       </AdminSettingSection>
 
       {/* 8. 向量索引参数 */}

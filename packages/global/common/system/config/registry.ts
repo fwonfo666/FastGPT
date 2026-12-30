@@ -259,6 +259,12 @@ export const systemInstanceConfigRegistry: readonly SystemInstanceConfigRegistry
     ],
     options: { edition: 'pro', secret: false, applyMode: 'live' }
   }),
+  // 知识库训练思考档位：默认全部版本可配（含社区版），保存后重载生效。
+  ...createEntries({
+    section: 'feature',
+    keys: ['dataset.indexEnhanceLowestReasoning', 'dataset.imageReasoningEffort'],
+    options: { edition: 'all', secret: false, applyMode: 'reload' }
+  }),
   // 营销与收款运营开关：私有化部署不展示，仅 SaaS 运营（ENABLE_SAAS_ADMIN_CONFIG）可配
   ...createEntries({
     section: 'commercial',
@@ -370,8 +376,6 @@ export const systemInstanceConfigRegistry: readonly SystemInstanceConfigRegistry
       'parse.maxHtmlTransformChars',
       'dataset.documentMaxProcess',
       'dataset.documentChunkMaxProcess',
-      'dataset.indexEnhanceLowestReasoning',
-      'dataset.imageReasoningEffort',
       'chat.maxQpm',
       'tracking.retentionHours'
     ],
