@@ -2,39 +2,25 @@ import { useSafeTranslation } from '@fastgpt/web/hooks/useSafeTranslation';
 import React, { useEffect } from 'react';
 import { SimpleGrid } from '@chakra-ui/react';
 import { useForm, Controller } from 'react-hook-form';
-import MySelect from '@fastgpt/web/components/common/MySelect';
-import { REASONING_EFFORT_LEVELS } from '@fastgpt/global/core/ai/constants';
 import { useDomainConfig } from '@/web/common/system/useDomainConfig';
 import { useAdminPermission } from '@/pageComponents/admin/useAdminPermission';
 import AdminSettingPage from '@/pageComponents/admin/settings/AdminSettingPage';
 import AdminSettingSection from '@/pageComponents/admin/settings/AdminSettingSection';
 import AdminSwitchRow from '@/pageComponents/admin/settings/AdminSwitchRow';
-import AdminFormItem from '@/pageComponents/admin/settings/AdminFormItem';
 import type { SettingTOCItem } from '@/pageComponents/admin/settings/AdminSettingTOC';
 import type { SystemInstanceConfigDomainMap } from '@fastgpt/global/common/system/config/schema';
 
 type FeatureConfigForm = SystemInstanceConfigDomainMap['feature'];
 
-/** 补齐知识库训练思考档位缺省值，避免未保存时输入为空。 */
-const withDatasetDefaults = (config: FeatureConfigForm): FeatureConfigForm => ({
-  ...config,
-  dataset: {
-    indexEnhanceLowestReasoning: config.dataset?.indexEnhanceLowestReasoning ?? false,
-    imageReasoningEffort: config.dataset?.imageReasoningEffort ?? 'default'
-  }
-});
-
 const FeatureSettingComponent = () => {
   const { t } = useSafeTranslation();
   const { isFieldVisible, filterConfigData } = useAdminPermission();
 
-  // 逐字段显隐：社区版仅暴露知识库训练思考档位（edition=all），其余为 Pro-only。
+  // 逐字段显隐：社区版不暴露本页任何字段（全部为 Pro-only），整页隐藏。
   const showHideChatCopyrightSetting = isFieldVisible('feature.hideChatCopyrightSetting');
   const showComplianceCopywriting = isFieldVisible('feature.showComplianceCopywriting');
   const showEnableTeamPluginUpload = isFieldVisible('feature.enableTeamPluginUpload');
   const showEnableTeamModel = isFieldVisible('feature.enableTeamModel');
-  const showDatasetReasoning = isFieldVisible('feature.dataset.indexEnhanceLowestReasoning');
-  const showImageReasoningEffort = isFieldVisible('feature.dataset.imageReasoningEffort');
   const showDatasetFeishu = isFieldVisible('feature.showDatasetFeishu');
   const showDatasetYuque = isFieldVisible('feature.showDatasetYuque');
   const showDatasetDingtalk = isFieldVisible('feature.showDatasetDingtalk');
@@ -51,13 +37,13 @@ const FeatureSettingComponent = () => {
     effectiveConfig.showOpenaiAccount === true && isFieldVisible('feature.showOpenaiAccount');
 
   const form = useForm<FeatureConfigForm>({
-    defaultValues: withDatasetDefaults(effectiveConfig)
+    defaultValues: effectiveConfig
   });
   const { control, handleSubmit, reset } = form;
 
   useEffect(() => {
     if (effectiveConfig && Object.keys(effectiveConfig).length > 0) {
-      reset(withDatasetDefaults(effectiveConfig));
+      reset(effectiveConfig);
     }
   }, [effectiveConfig, reset]);
 
@@ -68,12 +54,7 @@ const FeatureSettingComponent = () => {
   // 分节可见性：任一字段可见即视为可见，全部隐藏时分节与 TOC 一并移除。
   const visibleSections = {
     chatAndDisplay: showHideChatCopyrightSetting || showComplianceCopywriting,
-    systemFunction:
-      showEnableTeamPluginUpload ||
-      showOpenaiAccount ||
-      showEnableTeamModel ||
-      showDatasetReasoning ||
-      showImageReasoningEffort,
+    systemFunction: showEnableTeamPluginUpload || showOpenaiAccount || showEnableTeamModel,
     thirdPartyDatasets: showDatasetFeishu || showDatasetYuque || showDatasetDingtalk,
     thirdPartyPublishChannels:
       showPublishFeishu ||
@@ -203,57 +184,6 @@ const FeatureSettingComponent = () => {
               />
             )}
           </SimpleGrid>
-          {/* 知识库训练思考档位：两项同一行平铺，与上面的配置开关按两列对齐。 */}
-          {(showDatasetReasoning || showImageReasoningEffort) && (
-            <SimpleGrid columns={[1, 2]} spacingX={16} spacingY={4} mt={4}>
-              {showDatasetReasoning && (
-                <Controller
-                  name="dataset.indexEnhanceLowestReasoning"
-                  control={control}
-                  render={({ field }) => (
-                    <AdminSwitchRow
-                      name={field.name}
-                      label={t('admin:index_enhance_lowest_reasoning')}
-                      tooltip={t('admin:index_enhance_lowest_reasoning_tooltip')}
-                      isChecked={field.value ?? false}
-                      onChange={field.onChange}
-                    />
-                  )}
-                />
-              )}
-              {showImageReasoningEffort && (
-                <AdminFormItem
-                  label={t('admin:image_reasoning_effort')}
-                  tooltip={t('admin:image_reasoning_effort_tooltip')}
-                  inline
-                  mt={0}
-                  mb={0}
-                >
-                  <Controller
-                    name="dataset.imageReasoningEffort"
-                    control={control}
-                    render={({ field }) => (
-                      <MySelect
-                        isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
-                        width={'160px'}
-                        px={2}
-                        whiteSpace={'nowrap'}
-                        list={[
-                          { label: t('admin:image_reasoning_effort_default'), value: 'default' },
-                          ...REASONING_EFFORT_LEVELS.map((level) => ({
-                            label: t(`common:reasoning_effort.${level}`),
-                            value: level
-                          }))
-                        ]}
-                        value={field.value ?? 'default'}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </AdminFormItem>
-              )}
-            </SimpleGrid>
-          )}
         </AdminSettingSection>
       )}
 

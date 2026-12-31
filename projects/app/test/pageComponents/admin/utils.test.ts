@@ -9,10 +9,10 @@ describe('isRouteVisible', () => {
       isRouteVisible('/admin/settings/auth', { isProService: true, licenseActive: false })
     ).toBe(true);
   });
-  it('exposes the feature settings page in both editions because dataset training config is edition=all', () => {
-    // 迁移 feature.dataset 后社区版仍有可配字段，功能开关页在两个版本均可见
-    expect(isRouteVisible('/admin/settings/feature', { isProService: false })).toBe(true);
+  it('blocks the feature settings page in community while limits remains visible', () => {
+    expect(isRouteVisible('/admin/settings/feature', { isProService: false })).toBe(false);
     expect(isRouteVisible('/admin/settings/feature', { isProService: true })).toBe(true);
+    expect(isRouteVisible('/admin/settings/limits', { isProService: false })).toBe(true);
   });
 
   it('blocks the entire site information page in community edition, including direct access', () => {

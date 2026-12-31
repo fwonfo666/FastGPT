@@ -105,21 +105,26 @@ describe('Field permissions by edition', () => {
     }
   });
 
-  it('keeps dataset training config editable in community while other feature fields stay Pro-only', () => {
-    const fields = adminConfigPageFieldsMap['/admin/settings/feature'];
-    expect(fields.length).toBeGreaterThan(0);
-    const communityFeatureFields = new Set([
-      'feature.dataset.indexEnhanceLowestReasoning',
-      'feature.dataset.imageReasoningEffort'
-    ]);
-    for (const field of fields) {
+  it('restricts feature page fields to Pro while dataset reasoning config stays editable on limits', () => {
+    const featureFields = adminConfigPageFieldsMap['/admin/settings/feature'];
+    expect(featureFields.length).toBeGreaterThan(0);
+    for (const field of featureFields) {
+      expect(isConfigFieldAllowed(field, 'community'), field).toBe(false);
       expect(isConfigFieldAllowed(field, 'pro'), field).toBe(true);
-      expect(isConfigFieldAllowed(field, 'community'), field).toBe(communityFeatureFields.has(field));
+    }
+    const limitsFields = adminConfigPageFieldsMap['/admin/settings/limits'];
+    for (const field of [
+      'feature.dataset.indexEnhanceReasoningEffort',
+      'feature.dataset.imageReasoningEffort'
+    ]) {
+      expect(limitsFields).toContain(field);
+      expect(isConfigFieldAllowed(field, 'community'), field).toBe(true);
+      expect(isConfigFieldAllowed(field, 'pro'), field).toBe(true);
     }
     expect(getDomainAllowedKeys('feature', 'community')).toEqual(
       new Set([
         'multipleDataToBase64',
-        'dataset.indexEnhanceLowestReasoning',
+        'dataset.indexEnhanceReasoningEffort',
         'dataset.imageReasoningEffort'
       ])
     );
@@ -132,13 +137,13 @@ describe('Field permissions by edition', () => {
         data: {
           agentEngine: 'piAgent',
           multipleDataToBase64: true,
-          dataset: { indexEnhanceLowestReasoning: true, imageReasoningEffort: 'low' }
+          dataset: { indexEnhanceReasoningEffort: 'low', imageReasoningEffort: 'low' }
         },
         edition: 'pro'
       })
     ).toEqual({
       multipleDataToBase64: true,
-      dataset: { indexEnhanceLowestReasoning: true, imageReasoningEffort: 'low' }
+      dataset: { indexEnhanceReasoningEffort: 'low', imageReasoningEffort: 'low' }
     });
   });
 

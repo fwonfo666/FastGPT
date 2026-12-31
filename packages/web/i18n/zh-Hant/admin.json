@@ -503,9 +503,7 @@
   "show_openai_account": "使用者可設定 OpenAI 帳號（已棄用）",
   "show_openai_account_tip": "此功能已棄用，僅為已啟用的實例保留。關閉並儲存後不再顯示，且無法重新啟用。",
   "enable_team_model": "啟用團隊模型",
-  "index_enhance_lowest_reasoning": "索引增強使用最低思考檔位",
-  "index_enhance_lowest_reasoning_tooltip": "開啟後不看模型自身的思考設定，統一使用模型支援的最低思考檔（支援 none 的模型將不思考）；關閉（預設）不傳 reasoning_effort，是否思考由模型自身設定決定。",
-  "image_reasoning_effort": "圖片理解思考檔位",
+  "image_reasoning_effort": "圖片理解",
   "image_reasoning_effort_tooltip": "選擇「跟隨模型」時不傳 reasoning_effort，是否思考由模型自身設定決定；選擇具體檔位時作為 reasoning_effort 傳遞（獨立於模型設定），模型不支援該檔位時由請求層忽略。",
   "image_reasoning_effort_default": "跟隨模型",
   "enable_team_model_tip": "開啟後，團隊成員可自行設定和使用團隊模型；關閉後團隊模型功能停用。",
@@ -1587,5 +1585,8 @@
   "ops_sandbox_archive_instance_failed": "沙盒歸檔失敗：{{reason}}",
   "ops_sandbox_archive_busy": "目前沙盒正在執行其他操作，請稍後再試",
   "ops_sandbox_archive_run_expired": "歸檔任務狀態已過期或中斷，已重新整理最新實例狀態",
-  "ops_sandbox_archive_poll_stopped": "歸檔進度同步多次失敗，已停止自動輪詢，請稍後手動重新整理"
+  "ops_sandbox_archive_poll_stopped": "歸檔進度同步多次失敗，已停止自動輪詢，請稍後手動重新整理",
+  "dataset_model_reasoning_effort": "知識處理思考強度",
+  "index_enhance_reasoning_effort": "知識增強",
+  "index_enhance_reasoning_effort_tooltip": "選擇「跟隨模型」時不傳 reasoning_effort，是否思考由模型自身設定決定；選擇具體檔位時作為 reasoning_effort 傳遞給知識增強（自動索引增強與文件目錄生成）模型（獨立於模型設定），模型不支援該檔位時由請求層忽略。"
 }

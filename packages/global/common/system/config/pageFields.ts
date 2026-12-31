@@ -85,9 +85,7 @@ export const adminConfigPageFieldsMap: Record<string, readonly string[]> = {
     'feature.showPublishWecom',
     'feature.showPublishOffiaccount',
     'feature.showPublishWechat',
-    'feature.showComplianceCopywriting',
-    'feature.dataset.indexEnhanceLowestReasoning',
-    'feature.dataset.imageReasoningEffort'
+    'feature.showComplianceCopywriting'
   ],
   '/admin/settings/auth': [
     'auth.passwordExpiredMonth',
@@ -167,6 +165,8 @@ export const adminConfigPageFieldsMap: Record<string, readonly string[]> = {
     'performance.parse.maxHtmlTransformChars',
     'performance.dataset.documentMaxProcess',
     'performance.dataset.documentChunkMaxProcess',
+    'feature.dataset.indexEnhanceReasoningEffort',
+    'feature.dataset.imageReasoningEffort',
     'performance.chat.maxQpm',
     'performance.tracking.retentionHours',
     'performance.task.evalConcurrency',

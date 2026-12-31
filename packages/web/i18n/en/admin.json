@@ -503,9 +503,7 @@
   "show_openai_account": "Users Can Configure OpenAI Accounts (Deprecated)",
   "show_openai_account_tip": "Deprecated. Only shown for existing enabled instances. After disabling and saving, this option is hidden and cannot be enabled again.",
   "enable_team_model": "Enable Team Models",
-  "index_enhance_lowest_reasoning": "Index enhancement uses lowest reasoning effort",
-  "index_enhance_lowest_reasoning_tooltip": "When enabled, the model's own reasoning setting is ignored and the lowest reasoning effort supported by the model is used (models that support none will not think). When disabled (default), no reasoning_effort is sent and the model's own configuration decides.",
-  "image_reasoning_effort": "Image understanding reasoning effort",
+  "image_reasoning_effort": "Image understanding",
   "image_reasoning_effort_tooltip": "With \"Follow model\", no reasoning_effort is sent and the model's own configuration decides. A specific level is sent as reasoning_effort (independent of the model setting); if the model does not support it, the request layer drops it.",
   "image_reasoning_effort_default": "Follow model",
   "enable_team_model_tip": "When enabled, team members can configure and use team models; when disabled, team model features are unavailable.",
@@ -1587,5 +1585,8 @@
   "ops_sandbox_archive_instance_failed": "Sandbox archive failed: {{reason}}",
   "ops_sandbox_archive_busy": "Another operation is currently running on this sandbox. Please try again later.",
   "ops_sandbox_archive_run_expired": "Archive task status expired or was interrupted; latest instance status refreshed",
-  "ops_sandbox_archive_poll_stopped": "Failed to sync archive progress repeatedly; auto-refresh stopped. Please refresh manually."
+  "ops_sandbox_archive_poll_stopped": "Failed to sync archive progress repeatedly; auto-refresh stopped. Please refresh manually.",
+  "dataset_model_reasoning_effort": "Knowledge processing reasoning effort",
+  "index_enhance_reasoning_effort": "Knowledge enhancement",
+  "index_enhance_reasoning_effort_tooltip": "With \"Follow model\", no reasoning_effort is sent and the model's own configuration decides. A specific level is sent as reasoning_effort for knowledge enhancement (automatic index enhancement and document paragraph generation) models (independent of the model setting); if the model does not support it, the request layer drops it."
 }

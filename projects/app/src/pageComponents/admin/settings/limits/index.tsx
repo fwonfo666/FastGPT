@@ -9,6 +9,8 @@ import {
   SimpleGrid
 } from '@chakra-ui/react';
 import { useForm, Controller } from 'react-hook-form';
+import MySelect from '@fastgpt/web/components/common/MySelect';
+import { REASONING_EFFORT_LEVELS } from '@fastgpt/global/core/ai/constants';
 import { useAdminConfigSaveRequest } from '@/web/common/system/useAdminConfigSaveRequest';
 import { useDomainConfig, updateDomainConfigApi } from '@/web/common/system/useDomainConfig';
 import { useAdminPermission } from '@/pageComponents/admin/useAdminPermission';
@@ -26,8 +28,12 @@ import {
   LLM_TRACE_RETENTION_MIN_HOURS
 } from '@fastgpt/global/common/system/config/schemas/performance';
 
-type LimitsConfigForm = SystemInstanceConfigDomainMap['resource'] &
-  SystemInstanceConfigDomainMap['performance'] & {
+type LimitsConfigForm = Omit<
+  SystemInstanceConfigDomainMap['resource'] & SystemInstanceConfigDomainMap['performance'],
+  'dataset'
+> & {
+    dataset: SystemInstanceConfigDomainMap['performance']['dataset'] &
+      SystemInstanceConfigDomainMap['feature']['dataset'];
     openApiKeyMaxCount: SystemInstanceConfigDomainMap['auth']['openApiKeyMaxCount'];
     fileUrlExpiredDays: SystemInstanceConfigDomainMap['storage']['fileUrlExpiredDays'];
     hnswEfSearch: SystemInstanceConfigDomainMap['vector']['hnswEfSearch'];
@@ -39,7 +45,7 @@ const numberInputProps = { variant: 'whiteOutline' as const, maxW: '400px' };
 
 /**
  * 限制与并发页：由原「资源限制」与「性能与并发」合并而成。
- * 字段跨越 resource / performance / auth / storage / vector 五个配置域，
+ * 字段跨越 resource / performance / auth / storage / vector / feature 六个配置域，
  * 保存时逐域提交，各自携带 revision 由服务端做乐观锁校验。
  */
 const LimitsSettingComponent = () => {
@@ -90,6 +96,7 @@ const LimitsSettingComponent = () => {
       { id: 'workflow', label: t('admin:workflow_execution_limits') },
       { id: 'parse', label: t('admin:document_parsing_limits') },
       { id: 'dataset', label: t('admin:dataset_processing_concurrency') },
+      { id: 'datasetModelReasoning', label: t('admin:dataset_model_reasoning_effort') },
       { id: 'vectorIndex', label: t('admin:vector_index_parameters') },
       { id: 'chatAndTracking', label: t('admin:chat_rate_limiting_tracking') },
       ...(showTask ? [{ id: 'task', label: t('admin:task_concurrency') }] : [])
@@ -98,6 +105,7 @@ const LimitsSettingComponent = () => {
   );
   const resource = useDomainConfig('resource');
   const performance = useDomainConfig('performance');
+  const feature = useDomainConfig('feature');
   const auth = useDomainConfig('auth');
   const storage = useDomainConfig('storage');
   const vector = useDomainConfig('vector');
@@ -105,6 +113,7 @@ const LimitsSettingComponent = () => {
   const isLoading =
     resource.isLoading ||
     performance.isLoading ||
+    feature.isLoading ||
     auth.isLoading ||
     storage.isLoading ||
     vector.isLoading;
@@ -120,12 +129,33 @@ const LimitsSettingComponent = () => {
     }
   });
   const { control, handleSubmit, reset } = form;
+  const reasoningEffortOptions = useMemo(
+    () => [
+      { label: t('admin:image_reasoning_effort_default'), value: 'default' },
+      ...REASONING_EFFORT_LEVELS.map((level) => ({
+        label: t(`common:reasoning_effort.${level}`),
+        value: level
+      }))
+    ],
+    [t]
+  );
 
   useEffect(() => {
     if (isLoading) return;
     reset({
       ...resource.effectiveConfig,
       ...performance.effectiveConfig,
+      dataset: {
+        ...performance.effectiveConfig?.dataset,
+        ...feature.effectiveConfig?.dataset,
+        documentMaxProcess: performance.effectiveConfig?.dataset?.documentMaxProcess ?? 10,
+        documentChunkMaxProcess:
+          performance.effectiveConfig?.dataset?.documentChunkMaxProcess ?? 2,
+        indexEnhanceReasoningEffort:
+          feature.effectiveConfig?.dataset?.indexEnhanceReasoningEffort ?? 'default',
+        imageReasoningEffort:
+          feature.effectiveConfig?.dataset?.imageReasoningEffort ?? 'default'
+      },
       openApiKeyMaxCount: auth.effectiveConfig?.openApiKeyMaxCount ?? 100,
       fileUrlExpiredDays: storage.effectiveConfig?.fileUrlExpiredDays ?? 90,
       hnswEfSearch: vector.effectiveConfig?.hnswEfSearch ?? 200,
@@ -134,6 +164,7 @@ const LimitsSettingComponent = () => {
   }, [
     resource.effectiveConfig,
     performance.effectiveConfig,
+    feature.effectiveConfig,
     auth.effectiveConfig,
     storage.effectiveConfig,
     vector.effectiveConfig,
@@ -143,7 +174,7 @@ const LimitsSettingComponent = () => {
 
   const { runAsync: onSave, loading: isSaving } = useAdminConfigSaveRequest(
     async (formData: LimitsConfigForm) => {
-      // 跨域原子提交：resource、performance、auth、storage、vector 五个域合并为单个事务请求
+      // 跨域原子提交：resource、performance、feature、auth、storage、vector 六个域合并为单个事务请求
       await updateDomainConfigApi({
         items: [
           {
@@ -177,10 +208,24 @@ const LimitsSettingComponent = () => {
             overrides: {
               workflow: formData.workflow,
               parse: formData.parse,
-              dataset: formData.dataset,
+              dataset: {
+                documentMaxProcess: formData.dataset.documentMaxProcess,
+                documentChunkMaxProcess: formData.dataset.documentChunkMaxProcess
+              },
               chat: formData.chat,
               tracking: formData.tracking,
               ...(showEvaluationConcurrency ? { task: formData.task } : {})
+            }
+          },
+          {
+            domain: 'feature',
+            expectedRevision: feature.revision,
+            overrides: {
+              dataset: {
+                indexEnhanceReasoningEffort:
+                  formData.dataset?.indexEnhanceReasoningEffort ?? 'default',
+                imageReasoningEffort: formData.dataset?.imageReasoningEffort ?? 'default'
+              }
             }
           },
           {
@@ -219,6 +264,7 @@ const LimitsSettingComponent = () => {
       await Promise.all([
         resource.refetch(),
         performance.refetch(),
+        feature.refetch(),
         auth.refetch(),
         storage.refetch(),
         vector.refetch()
@@ -954,7 +1000,56 @@ const LimitsSettingComponent = () => {
         </SimpleGrid>
       </AdminSettingSection>
 
-      {/* 8. 向量索引参数 */}
+      {/* 8. 知识处理思考强度 */}
+      <AdminSettingSection
+        id="datasetModelReasoning"
+        title={t('admin:dataset_model_reasoning_effort')}
+        showDivider
+      >
+        <SimpleGrid columns={[1, 2]} spacing={5}>
+          <AdminFormItem
+            label={t('admin:index_enhance_reasoning_effort')}
+            tooltip={t('admin:index_enhance_reasoning_effort_tooltip')}
+          >
+            <Controller
+              name="dataset.indexEnhanceReasoningEffort"
+              control={control}
+              render={({ field }) => (
+                <MySelect
+                  isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
+                  width={'160px'}
+                  px={2}
+                  whiteSpace={'nowrap'}
+                  list={reasoningEffortOptions}
+                  value={field.value ?? 'default'}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </AdminFormItem>
+          <AdminFormItem
+            label={t('admin:image_reasoning_effort')}
+            tooltip={t('admin:image_reasoning_effort_tooltip')}
+          >
+            <Controller
+              name="dataset.imageReasoningEffort"
+              control={control}
+              render={({ field }) => (
+                <MySelect
+                  isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
+                  width={'160px'}
+                  px={2}
+                  whiteSpace={'nowrap'}
+                  list={reasoningEffortOptions}
+                  value={field.value ?? 'default'}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </AdminFormItem>
+        </SimpleGrid>
+      </AdminSettingSection>
+      {/* 9. 向量索引参数 */}
       <AdminSettingSection id="vectorIndex" title={t('admin:vector_index_parameters')} showDivider>
         <SimpleGrid columns={[1, 2]} spacing={5}>
           <AdminFormItem
