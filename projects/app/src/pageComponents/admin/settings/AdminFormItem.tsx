@@ -13,6 +13,10 @@ type AdminFormItemProps = {
   isRequired?: boolean;
   children: React.ReactNode;
   mb?: number | string;
+  /** 自定义上边距，用于去掉默认项间距（如与上一项组成网格时传 0）。 */
+  mt?: number | string;
+  /** 行内平铺：label 与输入控件同一行，右侧控件右对齐（用于网格列内与开关行对齐）。 */
+  inline?: boolean;
 };
 
 /**
@@ -27,7 +31,9 @@ const AdminFormItem = ({
   description,
   isRequired,
   children,
-  mb = 6
+  mb = 6,
+  mt,
+  inline = false
 }: AdminFormItemProps) => {
   const form = useFormContext();
   const { t } = useSafeTranslation();
@@ -53,8 +59,36 @@ const AdminFormItem = ({
   const hasInlineError = React.Children.toArray(children).some(
     (node) => React.isValidElement<{ color?: string }>(node) && node.props.color === 'red.500'
   );
+  if (inline) {
+    return (
+      <FormControl isInvalid={Boolean(error)} mb={mb} mt={mt}>
+        <Flex alignItems={'center'} justifyContent={'space-between'} gap={2} py={2}>
+          <HStack spacing={1.5} minW={0}>
+            {isRequired && (
+              <Text as={'span'} color={'red.500'}>
+                *
+              </Text>
+            )}
+            <Text fontSize={'sm'} fontWeight={'medium'} color={'myGray.900'}>
+              {label}
+            </Text>
+            {tooltip && <QuestionTip label={tooltip} />}
+          </HStack>
+          <Box flexShrink={0}>{children}</Box>
+        </Flex>
+        {!hasInlineError && error && (
+          <FormErrorMessage>{error.message || t('admin:failed_to_save_settings')}</FormErrorMessage>
+        )}
+        {description && (
+          <Text fontSize={'xs'} color={'myGray.500'} mt={1.5}>
+            {description}
+          </Text>
+        )}
+      </FormControl>
+    );
+  }
   return (
-    <FormControl isInvalid={Boolean(error)} mb={mb}>
+    <FormControl isInvalid={Boolean(error)} mb={mb} mt={mt}>
       <Flex alignItems={'center'} justifyContent={'space-between'} gap={2} mb={2}>
         <HStack spacing={1.5} minW={0}>
           {isRequired && (
