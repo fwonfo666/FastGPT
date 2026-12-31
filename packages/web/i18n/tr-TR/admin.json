@@ -547,8 +547,6 @@
   "name": "Ad",
   "document_training_concurrency": "Belge eğitimi eşzamanlılığı",
   "document_chunk_training_concurrency": "Belge başına parça eğitimi eşzamanlılığı",
-  "index_enhance_lowest_reasoning": "Dizin güçlendirme en düşük akıl yürütme düzeyini kullanır",
-  "index_enhance_lowest_reasoning_tooltip": "Etkinleştirildiğinde modelin kendi akıl yürütme ayarı yok sayılır ve modelin desteklediği en düşük akıl yürütme düzeyi kullanılır (none destekleyen modeller akıl yürütmez). Devre dışı bırakıldığında (varsayılan) reasoning_effort gönderilmez ve akıl yürütme modelin kendi ayarına bağlıdır.",
   "vectorization_concurrency": "Vektörleştirme işleme eşzamanlılığı",
   "total_vectors": "Toplam vektör sayısı",
   "vector_index_parameters": "Vektör dizini parametreleri",
@@ -1655,7 +1653,10 @@
   "external_dataset_disable_success": "Harici bilgi tabanı eklentisi devre dışı bırakıldı",
   "external_dataset_restore_success": "Harici bilgi tabanı eklentisi geri yüklendi",
   "external_dataset_no_plugins": "Yüklü harici bilgi tabanı eklentisi yok",
-  "image_reasoning_effort": "Görsel anlama akıl yürütme düzeyi",
+  "image_reasoning_effort": "Image understanding",
   "image_reasoning_effort_tooltip": "\"Modeli izle\" seçildiğinde reasoning_effort gönderilmez ve akıl yürütme modelin kendi ayarına bağlıdır. Belirli bir düzey seçildiğinde reasoning_effort olarak iletilir (model ayarından bağımsız); model desteklemiyorsa istek katmanı yok sayar.",
-  "image_reasoning_effort_default": "Modeli izle"
+  "image_reasoning_effort_default": "Modeli izle",
+  "dataset_model_reasoning_effort": "Knowledge processing reasoning effort",
+  "index_enhance_reasoning_effort": "Knowledge enhancement",
+  "index_enhance_reasoning_effort_tooltip": "With \"Follow model\", no reasoning_effort is sent and the model's own configuration decides. A specific level is sent as reasoning_effort for knowledge enhancement (automatic index enhancement and document paragraph generation) models (independent of the model setting); if the model does not support it, the request layer drops it."
 }

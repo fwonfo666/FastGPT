@@ -546,8 +546,6 @@
   "name": "Name",
   "document_training_concurrency": "Document Training Concurrency",
   "document_chunk_training_concurrency": "Per-Document Training Concurrency",
-  "index_enhance_lowest_reasoning": "Index enhancement uses lowest reasoning effort",
-  "index_enhance_lowest_reasoning_tooltip": "When enabled, the model's own reasoning setting is ignored and the lowest reasoning effort supported by the model is used (models that support none will not think). When disabled (default), no reasoning_effort is sent and the model's own configuration decides.",
   "total_vectors": "Total Vectors",
   "vector_index_parameters": "Vector Index Parameters",
   "enable": "Enable",
@@ -1650,7 +1648,10 @@
   "external_dataset_disable_success": "External dataset plugin disabled",
   "external_dataset_restore_success": "External dataset plugin restored",
   "external_dataset_no_plugins": "No external dataset plugins installed",
-  "image_reasoning_effort": "Image understanding reasoning effort",
+  "image_reasoning_effort": "Image understanding",
   "image_reasoning_effort_tooltip": "With \"Follow model\", no reasoning_effort is sent and the model's own configuration decides. A specific level is sent as reasoning_effort (independent of the model setting); if the model does not support it, the request layer drops it.",
-  "image_reasoning_effort_default": "Follow model"
+  "image_reasoning_effort_default": "Follow model",
+  "dataset_model_reasoning_effort": "Knowledge processing reasoning effort",
+  "index_enhance_reasoning_effort": "Knowledge enhancement",
+  "index_enhance_reasoning_effort_tooltip": "With \"Follow model\", no reasoning_effort is sent and the model's own configuration decides. A specific level is sent as reasoning_effort for knowledge enhancement (automatic index enhancement and document paragraph generation) models (independent of the model setting); if the model does not support it, the request layer drops it."
 }

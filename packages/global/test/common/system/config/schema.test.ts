@@ -227,14 +227,20 @@ describe('Domain default config and overrides validation', () => {
     }
   });
 
-  it('defaults feature.dataset.indexEnhanceLowestReasoning to false and accepts override', () => {
-    expect(getDomainDefaultConfig('feature').dataset.indexEnhanceLowestReasoning).toBe(false);
+  it('defaults feature.dataset.indexEnhanceReasoningEffort to default and validates allowed levels', () => {
+    expect(getDomainDefaultConfig('feature').dataset.indexEnhanceReasoningEffort).toBe('default');
     expect(
       parseDomainOverrides({
         domain: 'feature',
-        overrides: { dataset: { indexEnhanceLowestReasoning: true } }
-      }).dataset?.indexEnhanceLowestReasoning
-    ).toBe(true);
+        overrides: { dataset: { indexEnhanceReasoningEffort: 'high' } }
+      }).dataset?.indexEnhanceReasoningEffort
+    ).toBe('high');
+    expect(() =>
+      parseDomainOverrides({
+        domain: 'feature',
+        overrides: { dataset: { indexEnhanceReasoningEffort: 'foo' } }
+      })
+    ).toThrow(ZodError);
   });
 
   it('defaults feature.dataset.imageReasoningEffort to default and validates allowed levels', () => {

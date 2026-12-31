@@ -43,7 +43,7 @@ describe('resolveFeatureConfigForEdition', () => {
       showPublishOffiaccount: false,
       showPublishWechat: true,
       // 社区版需透传已保存的知识库训练思考档位配置
-      dataset: { indexEnhanceLowestReasoning: false, imageReasoningEffort: 'default' }
+      dataset: { indexEnhanceReasoningEffort: 'default', imageReasoningEffort: 'default' }
     });
     expect(FeatureConfigSchema.parse({}).hideChatCopyrightSetting).toBe(false);
     expect(config.enableTeamPluginUpload).toBe(true);
@@ -56,11 +56,11 @@ describe('resolveFeatureConfigForEdition', () => {
 
   it('passes through saved dataset training config in community edition', () => {
     const withDataset = FeatureConfigSchema.parse({
-      dataset: { indexEnhanceLowestReasoning: true, imageReasoningEffort: 'high' }
+      dataset: { indexEnhanceReasoningEffort: 'low', imageReasoningEffort: 'high' }
     });
     expect(
       resolveFeatureConfigForEdition({ config: withDataset, commercialService: false }).dataset
-    ).toEqual({ indexEnhanceLowestReasoning: true, imageReasoningEffort: 'high' });
+    ).toEqual({ indexEnhanceReasoningEffort: 'low', imageReasoningEffort: 'high' });
   });
 });
 

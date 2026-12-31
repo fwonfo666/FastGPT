@@ -546,8 +546,6 @@
   "name": "الاسم",
   "document_training_concurrency": "تزامن فهرسة المستندات",
   "document_chunk_training_concurrency": "تزامن فهرسة المقاطع لكل مستند",
-  "index_enhance_lowest_reasoning": "يستخدم تعزيز الفهرس أدنى مستوى تفكير",
-  "index_enhance_lowest_reasoning_tooltip": "عند التفعيل، يتم تجاهل إعداد التفكير الخاص بالنموذج واستخدام أدنى مستوى تفكير يدعمه النموذج (النماذج التي تدعم none لن تفكر). عند التعطيل (الافتراضي)، لا يُرسل reasoning_effort ويتحدد التفكير بإعداد النموذج نفسه.",
   "total_vectors": "إجمالي المتجهات",
   "vector_index_parameters": "معاملات فهرس المتجهات",
   "enable": "تفعيل",
@@ -1650,7 +1648,10 @@
   "external_dataset_disable_success": "تم تعطيل ملحق قاعدة المعرفة الخارجية",
   "external_dataset_restore_success": "تمت استعادة ملحق قاعدة المعرفة الخارجية",
   "external_dataset_no_plugins": "لا توجد ملحقات مثبتة لقواعد المعرفة الخارجية",
-  "image_reasoning_effort": "مستوى تفكير فهم الصور",
+  "image_reasoning_effort": "Image understanding",
   "image_reasoning_effort_tooltip": "عند اختيار «اتباع النموذج» لا يُرسل reasoning_effort ويتحدد التفكير بإعداد النموذج نفسه؛ وعند اختيار مستوى محدد يُرسل كـ reasoning_effort (مستقل عن إعداد النموذج)، ويتجاهله الطلب إن لم يدعمه النموذج.",
-  "image_reasoning_effort_default": "اتباع النموذج"
+  "image_reasoning_effort_default": "اتباع النموذج",
+  "dataset_model_reasoning_effort": "Knowledge processing reasoning effort",
+  "index_enhance_reasoning_effort": "Knowledge enhancement",
+  "index_enhance_reasoning_effort_tooltip": "With \"Follow model\", no reasoning_effort is sent and the model's own configuration decides. A specific level is sent as reasoning_effort for knowledge enhancement (automatic index enhancement and document paragraph generation) models (independent of the model setting); if the model does not support it, the request layer drops it."
 }
