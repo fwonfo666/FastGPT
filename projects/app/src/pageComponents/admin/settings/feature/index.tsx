@@ -225,7 +225,6 @@ const FeatureSettingComponent = () => {
                 <AdminFormItem
                   label={t('admin:image_reasoning_effort')}
                   tooltip={t('admin:image_reasoning_effort_tooltip')}
-                  isRequired
                   inline
                   mt={0}
                   mb={0}
