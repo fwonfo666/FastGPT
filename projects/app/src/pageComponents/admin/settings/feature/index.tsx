@@ -236,7 +236,9 @@ const FeatureSettingComponent = () => {
                     render={({ field }) => (
                       <MySelect
                         isInvalid={Boolean(form.getFieldState(field.name, form.formState).error)}
-                        width={'200px'}
+                        width={'160px'}
+                        px={2}
+                        whiteSpace={'nowrap'}
                         list={[
                           { label: t('admin:image_reasoning_effort_default'), value: 'default' },
                           ...REASONING_EFFORT_LEVELS.map((level) => ({
